@@ -1,5 +1,6 @@
 SD, the Multivalue String Database
 
+Development Branch, Use With Caution
 SD is a multivalue database in the Pr1me Information tradition.  It contains open source code from the Open Source databases openQM and ScarletDME and open source code developed by the SD developers after the fork from ScarletDME.  While it shares many of the same features, it was forked to explore some new ideas as to what a modern multivalue database should contain.
 
 SD is 64 bit only and runs only on Linux.  Releases are tested on Debian, Ubuntu, Mint, CachyOS, Fedora and OpenSUSE. The installer has also installed the database successfully on Ubuntu running under the Windows Subsystem for Linux, and Ubuntu on the Raspberry Pi 5.
