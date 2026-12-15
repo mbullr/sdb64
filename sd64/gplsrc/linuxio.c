@@ -19,7 +19,7 @@
  * START-HISTORY:
  * 20240219 mab move to only allow AF_UNIX socket types
  * 31 Dec 23 SD launch - prior history suppressed
- * rev 1.0-3 use safe_malloc 
+ * rev 1.0-3 use safe_malloc, add cooperative scheduling hooks into sdpoll 
  * END-HISTORY
  *
  * START-DESCRIPTION:
@@ -91,9 +91,6 @@ void set_old_tty_modes(void);
 void set_new_tty_modes(void);
 bool negotiate_telnet_parameter(void);
 
-#ifdef EMBED_PYTHON
-extern void sd_python_event_drain(void);
-#endif
 
 /* ======================================================================
    start_connection()  -  Start Linux socket / pipe based connection      */

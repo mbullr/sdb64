@@ -1,3 +1,36 @@
+/* SDEXT_PY.H
+ * SD definitions for python.
+ * Copyright (c)2026 The SD Developers, All Rights Reserved
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3, or (at your option)
+ * any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software Foundation,
+ * Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * 
+ * START-HISTORY:
+ * 
+ * rev 1.0-3 mab only define _XOPEN_SOURCE if not previously defined
+ *           add MAX_MESSAGE_SIZE used in messages.c to limit message size read from MESSAGES file
+ * 31 Dec 23 SD launch - prior history suppressed
+ * 02 Jul 24 mab define max string size.
+ * 06 Aug 24 mab define sdext max arg 
+ * END-HISTORY
+ *
+ * START-DESCRIPTION:
+ *
+ * END-DESCRIPTION
+ *
+ * START-CODE
+ */
 #ifndef __SDPYD
 #define __SDPYD
 /*  PYTHON FUNCTIONS  */

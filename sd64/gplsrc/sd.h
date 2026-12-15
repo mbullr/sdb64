@@ -194,11 +194,6 @@ void k_return(void);
 void k_run_program(void);
 bool raise_event(int16_t event, int16_t user);
 void process_events(void);
-int sd_python_event_fd(void);
-void sd_python_event_ready(void);
-void sd_python_event_drain(void);
-void sd_python_event_clear(void);
-int sd_python_event_count(void);
 void show_stack(void);
 void sigchld_handler(int signum);
 void suspend_updates(void);
@@ -477,6 +472,16 @@ int openport(char * name);
 void closeport(int hPort);
 int readport(int hPort, char * str, int16_t bytes);
 bool writeport(int hPort, char * str, int16_t bytes);
+
+/* sdext_py.c   */
+#ifdef EMBED_PYTHON
+int sd_python_event_fd(void);
+void sd_python_event_ready(void);
+void sd_python_event_drain(void);
+void sd_python_event_clear(void);
+int sd_python_event_count(void);
+#endif
+
 #endif
 
 /* END-CODE */
