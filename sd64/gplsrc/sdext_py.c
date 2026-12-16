@@ -514,7 +514,13 @@ int sdext_py_finalize(void){
 int sd_py_call_function(const char *function_name, const char *result_name, const char *Arg1, const char *Arg2, const char *Arg3,const char *Arg4, const char *Arg5){
  
   int argcnt;
-  PyObject *pArg1, *pArg2, *pArg3, *pArg4, *pArg5, *pResult_Name, *pResult_Value;
+  PyObject *pArg1 = NULL;
+  PyObject *pArg2 = NULL;
+  PyObject *pArg3 = NULL;
+  PyObject *pArg4 = NULL;
+  PyObject *pArg5 = NULL;
+  PyObject *pResult_Name = NULL;
+  PyObject *pResult_Value = NULL;
 
   PyObject *pMainModule = PyImport_ImportModule("__main__");
   if (pMainModule == NULL) {
@@ -707,7 +713,12 @@ int sd_py_call_functionS(const char *function_name, const char *Arg1, const char
   }
 
   int argcnt;
-  PyObject *pArg1, *pArg2, *pArg3, *pArg4, *pArg5, *pResult_Value;
+  PyObject *pArg1 = NULL;
+  PyObject *pArg2 = NULL;
+  PyObject *pArg3 = NULL;
+  PyObject *pArg4 = NULL;
+  PyObject *pArg5 = NULL;
+  PyObject *pResult_Value = NULL;
 
   PyObject *pMainModule = PyImport_ImportModule("__main__");
   if (pMainModule == NULL) {
@@ -963,8 +974,9 @@ static int sd_event_enqueue(const char *name, const char *payload)
 
   sd_python_event_ready();
   if (sd_event_queue.write_fd >= 0)
-    (void)write(sd_event_queue.write_fd, &notification, 1);
-
+    if (write(sd_event_queue.write_fd, &notification, 1) < 0){
+      return 1;      // write failed, need better error code to return?
+    }
   return 0;
 }
 
