@@ -1,5 +1,8 @@
 Version 1.0-3
 -------------
+       GPL.BP ACCRST - add bug fix to account.restore submitted by Marc Bonnard BGA Consult marc@bga-consult.com 12/27/2026
+        Bug 1 - "Illegal level (0)" when a D-pointer's 2nd @IM falls in the next tape block
+        Bug 2 - the last records of the tape are lost
 (mab)  There are an abundance of instances where sd does not check for successful memory allocation via malloc.
          Create function safe_malloc which on memory allocation failure reports to stderr and terminates sd with exit(EX_OSERR).
          This is not an ideal situation but halting the program gracefully is probably better than the eventual segfault.
