@@ -19,6 +19,9 @@
 * Ladybridge Systems can be contacted via the www.openqm.com web site.
 * 
 * START-HISTORY:
+* rev 1.0-3 mab mods per marc@bga-consult.com,
+*  Bug 1 - "Illegal level (0)" when a D-pointer's 2nd @IM falls in the next tape block
+*  Bug 2 - the last records of the tape are lost 
 * rev 0.9.1 Mar 25 mab - add back to SD as optional software
 * 03 Oct 07  2.6-5 Use parse.pathname.tokens() against ACCOUNTS record.
 * 23 May 07  2.5-5 Added NO.INDEX option.
@@ -161,6 +164,9 @@ $include tape.h
    f3s      = 0
    itm.cnt  = 0
 
+* rev 1.0-3 Bug 2
+   xx.garde = @false   ;* lea 17/12/2026 : see tape.getblk
+   
    * Initialize tmp vars for next reel
    id = ''
    tmp.name = ''
@@ -523,6 +529,14 @@ unwind:
 * ======================================================================
 
 do.account.restore:
+* rev 1.0-3 Bug 2
+   xx.garde = @true     ;* lea 17/12/2026 : garder les donnees du bloc de la marque XX (Keep the data from block XX or Keep the data of the XX mark/label block)
+   gosub do.account.restore.2
+   xx.garde = @false
+   return
+
+do.account.restore.2:
+
    src.accounts = ''
    tgt.accounts = ''
    acc.name = ''    ;* Currently loaded ACCOUNTS record id
@@ -541,6 +555,11 @@ do.account.restore:
       * D3/NT if the last block.type was 'R', discard two 'D' records
       if block.type = 'D' and last.type = 'R' then
          tt = index(ibuf, @im, 2)
+* rev 1.0-3 bug 1 fix
+         if tt = 0 and not(tp$eot) then   ;* lea 27/10/2026 : 2e @im dans le bloc suivant de la bande
+            gosub tape.fillbuf
+            if (not(tp$eot) and tmp.name # '***Cancelled***') then continue
+         end
          ibuf = ibuf[tt+1, 999999999]
          im.count = count(ibuf, @im)
          fm.count = count(ibuf, @fm)
@@ -1774,7 +1793,14 @@ tape.getblk:
             tp$eof = @true
          case index(tape.block,@im:'XX':@vm:@vm,1)#0 ~
               or index(tape.block,@im:'XX':char(32):char(32),1)#0
-            tp$eof = @true
+* rev 1.0-3 Bug 2
+            if xx.garde then     ;* lea 17/12/2026 : sinon les derniers articles sont perdus (Otherwise the last items are lost)
+               blk = tape.block[1, index(tape.block, @im:'XX', 1) - 1]
+               blk := @im:'X':@im:'X'
+            end else
+               tp$eof = @true
+            end
+            
          case 1
             blk = tape.block
       end case
