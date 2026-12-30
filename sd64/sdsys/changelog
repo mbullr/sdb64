@@ -14,6 +14,9 @@ Version 1.0-3
          Allows both Python GUI (Tkinter) and BASIC program to both remain response with Gui window open.  This is very BETA!!!
          See SD_TK_DEMO.BP program in sd64/examples/python/embedded_python/BP.
        Fixed bug with Python finalization that could cause segfault (sdext_py.c) 
+       GPL.BP ACCRST - add bug fix to account.restore submitted by Marc Bonnard BGA Consult marc@bga-consult.com 12/27/2026
+        Bug 1 - "Illegal level (0)" when a D-pointer's 2nd @IM falls in the next tape block
+        Bug 2 - the last records of the tape are lost
        There are an abundance of instances where sd does not check for successful memory allocation via malloc.
          Create function safe_malloc which on memory allocation failure reports to stderr and terminates sd with exit(EX_OSERR).
          This is not an ideal situation but halting the program gracefully is probably better than the eventual segfault.
